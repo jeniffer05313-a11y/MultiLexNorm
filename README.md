@@ -60,3 +60,37 @@ Baseline acc.(LAI): 93.10
 Accuracy:           97.37
 ERR:                61.93
 ```
+
+## Non-Latin / Asian-Language Experiments
+
+The repository also includes a modular track for Korean (`ko`), Thai (`th`),
+Japanese (`ja`), and Vietnamese (`vi`). Internal model views can be native
+script, decomposed/sub-character, or Latin proxy forms; final predictions are
+restored to the task's expected script before writing `predictions.json`.
+
+```bash
+# Fast lookup baseline on validation, with original-script output
+python nonlatin_experiment.py --lang ko --variant native --model mfr --eval-dev
+
+# Compare decomposed or Latin proxy views on validation ERR
+python nonlatin_experiment.py --lang ko --variant decompose --model mfr --eval-dev
+python nonlatin_experiment.py --lang th --variant latin --model mfr --eval-dev
+
+# Train a ByT5 word-normalizer with sentinel-marked target context
+python nonlatin_experiment.py --lang ja --variant latin --model byt5 --train-byt5 --eval-dev
+
+# Predict the test split and create outputs/nonlatin_<lang>_<variant>_<model>.zip
+python nonlatin_experiment.py --lang ko --variant latin --model mfr
+```
+
+Variants are implemented in `nonlatin_transforms.py` via:
+
+```python
+from nonlatin_transforms import transform_text
+
+transform_text("한국어", "ko", "decompose")
+transform_text("한국어", "ko", "latin")
+```
+
+Vietnamese already uses Latin script with diacritics, so the `latin` variant is
+intentionally conservative and preserves diacritics instead of stripping them.
