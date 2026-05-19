@@ -1,0 +1,9 @@
+# Optional dependencies for adaptive ByT5 experiments.
+# Keep these ranges flexible for Windows, Colab, and current Hugging Face stacks.
+datasets>=2.19
+pandas>=1.5
+pyarrow>=14
+transformers>=4.40
+sentencepiece>=0.1.99
+accelerate>=0.28
+torch>=2.1
