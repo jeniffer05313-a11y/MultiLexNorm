@@ -1,0 +1,11 @@
+transformers
+datasets
+accelerate
+sentencepiece
+torch
+pandas
+numpy
+scikit-learn
+tqdm
+unidecode
+jamo
